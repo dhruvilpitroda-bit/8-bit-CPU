@@ -1,12 +1,21 @@
-LOAD 0
+; Initialize:
+; Memory[1] = 1   (Counter)
+; Memory[2] = 1   (Increment)
+; Memory[3] = 11  (Limit)
+; Memory[4] = 0   (Sum)
+
+LOOP:
+LOAD 4
 ADD 1
+STORE 4
+
+LOAD 1
 ADD 2
-ADD 3
-ADD 4
-ADD 5
-ADD 6
-ADD 7
-ADD 8
-ADD 9
-ADD 10
+STORE 1
+
+SUB 3
+JZ 10
+JMP 0
+
+LOAD 4
 HALT
